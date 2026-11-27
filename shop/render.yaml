@@ -5,9 +5,19 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: npm start
+    healthCheckPath: /healthz
     envVars:
-      - {key: JWT_SECRET, generateValue: true}
-      - {key: ADMIN_EMAIL, value: admin@jouwshop.nl}
-      - {key: ADMIN_PASSWORD, sync: false}
-      - {key: BANK_IBAN, sync: false}
-      - {key: PAYPAL_ME, sync: false}
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BANK_IBAN
+        sync: false
+      - key: BANK_NAME
+        sync: false
+      - key: PAYPAL_ME
+        sync: false
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: webshop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - {key: JWT_SECRET, generateValue: true}
+      - {key: ADMIN_EMAIL, value: admin@jouwshop.nl}
+      - {key: ADMIN_PASSWORD, sync: false}
+      - {key: BANK_IBAN, sync: false}
+      - {key: PAYPAL_ME, sync: false}
